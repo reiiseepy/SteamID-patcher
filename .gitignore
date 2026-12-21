@@ -24,3 +24,9 @@ coverage/
 # Rider / other IDEs
 .idea/
 *.iml
+
+# Internal markdown notes and references (keep README.md tracked)
+PLAN.md
+REFERENCE-bnd4-constants.md
+REFERENCE-er-save-manager.md
+tactile-ui-learning-log.md
