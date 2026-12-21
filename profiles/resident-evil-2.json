@@ -1,0 +1,17 @@
+{
+  "id": "resident-evil-2",
+  "name": "Resident Evil 2",
+  "steamAppId": 883710,
+  "binding": "folder",
+  "flags": { "onlineProtected": false, "singlePlayerFriendly": true },
+  "supported": true,
+  "saveLocations": [
+    "{steam}/userdata/{accountid}/883710/remote/"
+  ],
+  "filePatterns": ["*.bin"],
+  "idLocations": [
+    { "type": "scan", "encodings": ["u64le", "ascii_dec", "u32le"] }
+  ],
+  "postSteps": [],
+  "notes": "Folder-bound (verified 2026-12-21 on the user's PC): 20 save files across 3 accounts under <Steam>/userdata/<accountid>/883710/remote/win64_save/*.bin, with 0 internal matches for the owning SteamID in any encoding - the account binding is the userdata folder name only, not the file bytes. The idLocations scan above is a verification scan only. Transfer via FolderTransfer: copy the remote/ folder into the target account's userdata/<target_accountid>/883710/remote/ (i.e. replace the {accountid} path segment). Close Steam before transferring, and beware Steam Cloud: on next launch/sync Steam may overwrite or conflict with the copied files - disable Cloud for this game or upload manually if prompted. The {accountid} token means the source account (see ProfilePaths), which is how the current save location is discovered."
+}

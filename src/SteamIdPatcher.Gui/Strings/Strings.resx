@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Standard resx schema comments omitted for brevity; see Microsoft resx format docs.
+    All user-facing GUI strings live here (English in v1). Adding a language =
+    adding Strings.<culture>.resx next to this file; no code change required.
+    Values must stay RTL-safe: no embedded left/right-direction text, and the
+    layout must not rely on hard-coded Left/Right positioning (see README).
+  -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-data">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="AppTitle" xml:space="preserve">
+    <value>SteamID Save Patcher</value>
+  </data>
+  <data name="Game" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="GenericGame" xml:space="preserve">
+    <value>Generic / other game</value>
+  </data>
+  <data name="SaveFile" xml:space="preserve">
+    <value>Save file</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="AutoDetect" xml:space="preserve">
+    <value>Auto-detect</value>
+  </data>
+  <data name="SourceId" xml:space="preserve">
+    <value>Source SteamID (auto-detected, editable)</value>
+  </data>
+  <data name="TargetId" xml:space="preserve">
+    <value>Target SteamID</value>
+  </data>
+  <data name="TargetHint" xml:space="preserve">
+    <value>Pick a local Steam account or type any format: 76561198..., [U:1:...], or STEAM_0:... </value>
+  </data>
+  <data name="CreateBackupLocked" xml:space="preserve">
+    <value>Create backup (always on) 🔒</value>
+  </data>
+  <data name="OverwriteOriginal" xml:space="preserve">
+    <value>Overwrite original</value>
+  </data>
+  <data name="DryRun" xml:space="preserve">
+    <value>Dry run (preview only, writes nothing)</value>
+  </data>
+  <data name="Patch" xml:space="preserve">
+    <value>Patch</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Report</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="UpdateButton" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="UpdateNothingToInstall" xml:space="preserve">
+    <value>Nothing to install yet - patch a save first, then click Update to swap the patched file into the save folder (the old save is backed up under backup\ with the game name).</value>
+  </data>
+  <data name="UpdateAlreadyInstalled" xml:space="preserve">
+    <value>Already installed at:</value>
+  </data>
+  <data name="OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="SteamCloudWarning" xml:space="preserve">
+    <value>Steam Cloud warning: close Steam, or disable cloud sync for this game, before launching a patched save or Steam Cloud may overwrite it.</value>
+  </data>
+  <data name="OnlineProtectedWarning" xml:space="preserve">
+    <value>Warning: this profile is flagged online/anti-cheat protected. Patching is refused by default in the GUI because using modified saves in such games can get accounts banned.</value>
+  </data>
+  <data name="SelectGameHint" xml:space="preserve">
+    <value>Choose a game profile, or use Generic / other game.</value>
+  </data>
+  <data name="ReportInitial" xml:space="preserve">
+    <value>Pick a save file, then a target SteamID. A backup is always created before any change.</value>
+  </data>
+  <data name="AutoDetectStub" xml:space="preserve">
+    <value>Auto-detect: browsing the save file scans it for your local Steam accounts and fills the source ID. For profile-defined save locations, use Browse if your save is not listed automatically.</value>
+  </data>
+  <data name="ChooseSaveFirst" xml:space="preserve">
+    <value>Choose a save file first.</value>
+  </data>
+  <data name="SourceNotFound" xml:space="preserve">
+    <value>No local Steam account ID was found in this file. Type the source SteamID manually.</value>
+  </data>
+  <data name="SourceDetected" xml:space="preserve">
+    <value>Source SteamID filling:</value>
+  </data>
+  <data name="NothingToUndo" xml:space="preserve">
+    <value>Nothing to undo yet. Patch a file first.</value>
+  </data>
+  <data name="NoBackupFound" xml:space="preserve">
+    <value>No backup was found for this file.</value>
+  </data>
+  <data name="Restored" xml:space="preserve">
+    <value>Restored from backup:</value>
+  </data>
+  <data name="PatchFailed" xml:space="preserve">
+    <value>Patch failed:</value>
+  </data>
+  <data name="NoOpSameId" xml:space="preserve">
+    <value>Source and target SteamID are the same - nothing to do.</value>
+  </data>
+  <data name="InvalidId" xml:space="preserve">
+    <value>That SteamID is not valid. Use SteamID64, [U:1:...], STEAM_0:... or an account ID.</value>
+  </data>
+  <data name="NoneBindingExplanation" xml:space="preserve">
+    <value>This profile has no bound SteamID (shared location) - no account folder segment was found in the path. Use the CLI with --output-dir to copy the file into the target folder, or copy it manually.</value>
+  </data>
+  <data name="Ds2SourceMismatch" xml:space="preserve">
+    <value>The Source ID above does not match the SteamID bound in this DS2 save. Correct the Source ID (or use Auto-detect) and try again. No changes were made.</value>
+  </data>
+  <data name="Ds2InPlaceNeedsOverwrite" xml:space="preserve">
+    <value>The destination is the source file itself (no target SteamID folder in its path). Tick "Overwrite original" to patch it in place - a backup is still created first.</value>
+  </data>
+  <data name="AppSubtitle" xml:space="preserve">
+    <value>Rebind a save file to another Steam account</value>
+  </data>
+  <data name="Ds2DestinationExists" xml:space="preserve">
+    <value>Destination already exists. Tick "Overwrite original" to replace it (the existing file is backed up first).</value>
+  </data>
+</root>

@@ -1,0 +1,17 @@
+{
+  "id": "dark-souls-2",
+  "name": "Dark Souls II (Scholar of the First Sin)",
+  "steamAppId": 335300,
+  "binding": "encryptedBnd4",
+  "flags": { "onlineProtected": false, "singlePlayerFriendly": true },
+  "supported": true,
+  "saveLocations": [
+    "%APPDATA%/DarkSoulsII/{steamid64_hex}/"
+  ],
+  "filePatterns": ["DS2SOFS0000.sl2"],
+  "idLocations": [
+    { "type": "scan", "encodings": ["ascii_dec"] }
+  ],
+  "postSteps": [],
+  "notes": "FromSoftware BND4 container at %APPDATA%\\DarkSoulsII\\<steamid64-hex>\\DS2SOFS0000.sl2. Verified 2026-12-21 against a real save (see REFERENCE-bnd4-constants.md): entries are MD5(IV||ciphertext)||IV||AES-CBC ciphertext (raw CBC, no padding); owner entry 0 plaintext offset 57 holds the SteamID64 as 16-char lowercase hex ASCII (+NUL). Rebinding decrypts entry 0, replaces the hex owner field, re-encrypts with the same IV, recomputes MD5(IV||ciphertext), and writes the file under the target SteamID64-hex folder. Close Steam / disable Steam Cloud for this game before launching the patched save so cloud sync cannot overwrite it."
+}

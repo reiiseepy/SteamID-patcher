@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net10.0-windows: SteamLocal uses Microsoft.Win32 registry APIs (Windows-only tool, SPEC §2). -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>SteamIdPatcher.Core</AssemblyName>
+    <RootNamespace>SteamIdPatcher.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>

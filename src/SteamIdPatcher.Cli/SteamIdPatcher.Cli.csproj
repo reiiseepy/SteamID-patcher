@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- net10.0-windows for consistency with the GUI and with any Windows-only
+         Core APIs (e.g. registry-based Steam discovery). See README "Known build notes". -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SteamIdPatcher.Cli</RootNamespace>
+    <AssemblyName>SteamIdPatcher.Cli</AssemblyName>
+    <!-- Same app icon as the GUI (assets/app-icon.ico). -->
+    <ApplicationIcon>..\..\assets\app-icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SteamIdPatcher.Core\SteamIdPatcher.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Bundled game profiles ship next to the exe (profiles/*.json). -->
+  <ItemGroup>
+    <Content Include="..\..\profiles\*.json" Link="profiles\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

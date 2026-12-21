@@ -1,0 +1,188 @@
+<Window x:Class="SteamIdPatcher.Gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:SteamIdPatcher.Gui"
+        Title="{x:Static local:Strings.AppTitle}" Icon="Assets/app-icon.png"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Foreground="{StaticResource TextBrush}"
+        Width="900" Height="820" MinWidth="640" MinHeight="700">
+    <!--
+      "Black box" panel layout (reference: Create Card modal): one floating
+      near-black panel containing the whole flow — header with in-panel
+      window buttons, muted labels, dark wells, source/target option cards
+      with check circles, option chips, hairline divider, footer with dark
+      pill buttons left and the WHITE primary pill right.
+      No user-facing text is hardcoded: title via x:Static, all other strings
+      assigned from Strings in code-behind. All control names / AutomationIds
+      and handlers are preserved from the previous layout.
+      Dragging: CaptionHeight=0 — the header row itself calls DragMove
+      (TitleBar_MouseLeftButtonDown, which ignores Button sources).
+    -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Grid Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Background="Transparent">
+        <ScrollViewer.Resources>
+            <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource DarkScrollBar}" />
+        </ScrollViewer.Resources>
+        <Border x:Name="MainCardBorder" Style="{StaticResource CardBorder}" Margin="18" AutomationProperties.AutomationId="MainCard">
+            <StackPanel>
+
+                <!-- Header row: title left, window buttons (— ▢ ✕) right, like the
+                     reference panel's title + X. Whole row drags the window. -->
+                <DockPanel LastChildFill="True" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown"
+                           AutomationProperties.AutomationId="TitleBar">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
+                        <Button Content="—" Style="{StaticResource CaptionButton}"
+                                AutomationProperties.AutomationId="MinimizeButton" Click="MinimizeButton_Click" />
+                        <Button Content="▢" Style="{StaticResource CaptionButton}"
+                                AutomationProperties.AutomationId="MaximizeButton" Click="MaximizeButton_Click" />
+                        <Button Content="✕" Style="{StaticResource CaptionCloseButton}"
+                                AutomationProperties.AutomationId="CloseButton" Click="CloseButton_Click" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock x:Name="HeaderTitleTextBlock"
+                                   Foreground="{StaticResource TextBrush}" FontSize="19" FontWeight="Bold"
+                                   AutomationProperties.AutomationId="HeaderTitle" />
+                        <TextBlock x:Name="HeaderSubtitleTextBlock"
+                                   Foreground="{StaticResource MutedBrush}" FontSize="12.5" Margin="0,3,0,0"
+                                   AutomationProperties.AutomationId="HeaderSubtitle" />
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Steam Cloud warning -->
+                <Border Style="{StaticResource WarningChipBorder}" Margin="0,14,0,0"
+                        AutomationProperties.AutomationId="SteamCloudWarningChip">
+                    <TextBlock x:Name="SteamCloudWarningTextBlock" Style="{StaticResource WarningChipText}"
+                               Text="{x:Static local:Strings.SteamCloudWarning}" />
+                </Border>
+
+                <!-- 1 Game -->
+                <TextBlock x:Name="GameLabel" Style="{StaticResource FieldLabel}" Margin="0,18,0,7"
+                           AutomationProperties.AutomationId="GameLabel" />
+                <ComboBox x:Name="GameCombo" Style="{StaticResource FieldComboBox}"
+                          AutomationProperties.AutomationId="GameCombo"
+                          SelectionChanged="GameCombo_SelectionChanged" />
+                <TextBlock x:Name="SelectGameHintTextBlock" Style="{StaticResource HintText}"
+                           AutomationProperties.AutomationId="SelectGameHint" />
+                <TextBlock x:Name="ProfileNotesTextBlock" Style="{StaticResource HintText}"
+                           AutomationProperties.AutomationId="ProfileNotes" />
+                <TextBlock x:Name="OnlineWarningTextBlock" Style="{StaticResource WarningChipText}"
+                           Margin="0,6,0,0" Visibility="Collapsed"
+                           AutomationProperties.AutomationId="OnlineProtectedWarning" />
+
+                <!-- 2 Save file -->
+                <TextBlock x:Name="SaveFileLabel" Style="{StaticResource FieldLabel}" Margin="0,16,0,7"
+                           AutomationProperties.AutomationId="SaveFileLabel" />
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
+                        <Button x:Name="BrowseButton" Style="{StaticResource PillButton}"
+                                AutomationProperties.AutomationId="BrowseButton" Click="BrowseButton_Click" />
+                        <Button x:Name="AutoDetectButton" Style="{StaticResource PillButton}" Margin="8,0,0,0"
+                                AutomationProperties.AutomationId="AutoDetectButton" Click="AutoDetectButton_Click" />
+                    </StackPanel>
+                    <TextBox x:Name="SavePathTextBox" Style="{StaticResource FieldTextBox}"
+                             AutomationProperties.AutomationId="SavePathTextBox"
+                             TextChanged="SavePathTextBox_TextChanged" />
+                </DockPanel>
+
+                <!-- 3+4 Source / Target option cards (reference: Regular/Fulfillment):
+                     selected card = near-white border + white check circle;
+                     unselected = dim border + empty circle. Target check circle
+                     appears when both IDs parse (toggled in code-behind). -->
+                <Grid Margin="0,18,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="14" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource OptionCardSelected}"
+                            AutomationProperties.AutomationId="SourceCard">
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock x:Name="SourceIdLabel" Style="{StaticResource FieldLabel}" Margin="0,0,28,2"
+                                           AutomationProperties.AutomationId="SourceIdLabel" />
+                                <TextBox x:Name="SourceIdTextBox" Style="{StaticResource BorderlessField}"
+                                         AutomationProperties.AutomationId="SourceIdTextBox"
+                                         TextChanged="InputsChanged" />
+                            </StackPanel>
+                            <Border Width="22" Height="22" CornerRadius="11" Background="{StaticResource WhiteBrush}"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,0,0">
+                                <Path Stroke="#111113" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      Width="13" Height="13" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Stretch="Uniform" Data="M 4 8.5 L 9 13.5 L 16 5.5" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource OptionCard}"
+                            AutomationProperties.AutomationId="TargetCard">
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock x:Name="TargetIdLabel" Style="{StaticResource FieldLabel}" Margin="0,0,28,2"
+                                           AutomationProperties.AutomationId="TargetIdLabel" />
+                                <TextBox x:Name="TargetIdTextBox" Style="{StaticResource BorderlessField}"
+                                         AutomationProperties.AutomationId="TargetIdTextBox"
+                                         TextChanged="InputsChanged" />
+                                <ComboBox x:Name="TargetCombo" Style="{StaticResource FieldComboBox}"
+                                          Background="Transparent" BorderThickness="0" MinHeight="30"
+                                          Margin="-10,4,-6,0" FontSize="14.5"
+                                          AutomationProperties.AutomationId="TargetCombo"
+                                          SelectionChanged="TargetCombo_SelectionChanged" />
+                            </StackPanel>
+                            <Border x:Name="TargetEmptyCircle" Width="22" Height="22" CornerRadius="11"
+                                    Background="Transparent" BorderBrush="{StaticResource BorderRimBrush}" BorderThickness="1.5"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top" />
+                            <Border x:Name="TargetCheckCircle" Width="22" Height="22" CornerRadius="11"
+                                    Background="{StaticResource WhiteBrush}" Visibility="Collapsed"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <Path Stroke="#111113" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      Width="13" Height="13" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Stretch="Uniform" Data="M 4 8.5 L 9 13.5 L 16 5.5" />
+                            </Border>
+                        </Grid>
+                    </Border>
+                </Grid>
+                <TextBlock x:Name="TargetHintTextBlock" Style="{StaticResource HintText}"
+                           AutomationProperties.AutomationId="TargetHint" />
+
+                <!-- 5 Options as chips (checked = white pill, unchecked = dark pill) -->
+                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                    <CheckBox x:Name="BackupCheckBox" Style="{StaticResource OptionCheckBox}"
+                              IsChecked="True" IsEnabled="False"
+                              AutomationProperties.AutomationId="BackupCheckBox" />
+                    <CheckBox x:Name="OverwriteCheckBox" Style="{StaticResource OptionCheckBox}" Margin="8,0,0,0"
+                              AutomationProperties.AutomationId="OverwriteCheckBox" />
+                    <CheckBox x:Name="DryRunCheckBox" Style="{StaticResource OptionCheckBox}" Margin="8,0,0,0"
+                              AutomationProperties.AutomationId="DryRunCheckBox" />
+                </StackPanel>
+
+                <!-- Report -->
+                <TextBlock x:Name="ReportLabel" Style="{StaticResource FieldLabel}" Margin="0,16,0,7"
+                           AutomationProperties.AutomationId="ReportLabel" />
+                <TextBox x:Name="ReportTextBox" Style="{StaticResource ReportTextBox}" Height="104"
+                         IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                         AutomationProperties.AutomationId="ReportTextBox" />
+
+                <!-- Hairline divider + footer (reference: Cancel left / Continue right):
+                     Undo + Open folder dark pills left, WHITE Patch pill right. -->
+                <Border Height="1" Background="{StaticResource DividerBrush}" Margin="0,18,0,0" />
+                <DockPanel Margin="0,14,0,0">
+                    <Button x:Name="PatchButton" Style="{StaticResource PrimaryButton}"
+                            DockPanel.Dock="Right" MinWidth="190" Height="44" IsEnabled="False"
+                            AutomationProperties.AutomationId="PatchButton" Click="PatchButton_Click" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="UndoButton" Style="{StaticResource PillButton}"
+                                AutomationProperties.AutomationId="UndoButton" Click="UndoButton_Click" />
+                        <Button x:Name="UpdateButton" Style="{StaticResource PillButton}" Margin="8,0,0,0"
+                                AutomationProperties.AutomationId="UpdateButton" Click="UpdateButton_Click" />
+                    </StackPanel>
+                </DockPanel>
+
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+    </Grid>
+</Window>

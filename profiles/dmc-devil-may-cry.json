@@ -1,0 +1,17 @@
+{
+  "id": "dmc-devil-may-cry",
+  "name": "DmC: Devil May Cry",
+  "steamAppId": 220440,
+  "binding": "folder",
+  "flags": { "onlineProtected": false, "singlePlayerFriendly": true },
+  "supported": true,
+  "saveLocations": [
+    "{steam}/userdata/{accountid}/220440/remote/"
+  ],
+  "filePatterns": ["*"],
+  "idLocations": [
+    { "type": "scan", "encodings": ["u64le", "ascii_dec"] }
+  ],
+  "postSteps": [],
+  "notes": "Folder-bound: saves live under <Steam>/userdata/<accountid>/220440/remote/ and binding is the userdata folder, not a SteamID inside the files (the scan above is verification-only). Transfer via FolderTransfer: copy the remote/ contents into the target account's userdata/<target_accountid>/220440/remote/. WARNING: this game uses native Steam Cloud (cloud save is ~95MB) - if Steam Cloud is enabled, Steam can overwrite the transferred save on the next sync/launch, or the cloud copy can conflict with files placed while Steam was closed. Close Steam fully and disable Steam Cloud for this game (or resolve the cloud conflict in favour of the transferred files) before launching the game after a transfer."
+}

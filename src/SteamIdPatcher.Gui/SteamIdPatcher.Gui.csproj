@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SteamIdPatcher.Gui</RootNamespace>
+    <AssemblyName>SteamIdPatcher.Gui</AssemblyName>
+    <!-- App icon: user-supplied cat artwork, square-cropped multi-size ICO in assets/ -->
+    <ApplicationIcon>..\..\assets\app-icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- PNG resource for Window.Icon (WPF's decoder cannot read .ico); the .ico above is the exe/taskbar ApplicationIcon. -->
+    <Resource Include="..\..\assets\app-icon.png" Link="Assets\app-icon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SteamIdPatcher.Core\SteamIdPatcher.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Bundled game profiles ship next to the exe (profiles/*.json), so the
+       GUI finds them regardless of the working directory it was launched from. -->
+  <ItemGroup>
+    <Content Include="..\..\profiles\*.json" Link="profiles\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Strings/Strings.resx is embedded by default SDK rules (EmbeddedResource).
+       Its logical resource name is therefore
+       "SteamIdPatcher.Gui.Strings.Strings", which is what the hand-written
+       Strings/Strings.Designer.cs ResourceManager uses. No PublicResXFileCodeGenerator
+       is used (exactly one approach: hand-written designer, see that file). -->
+</Project>

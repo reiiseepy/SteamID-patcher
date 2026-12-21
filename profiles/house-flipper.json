@@ -1,0 +1,17 @@
+{
+  "id": "house-flipper",
+  "name": "House Flipper",
+  "steamAppId": 613100,
+  "binding": "none",
+  "flags": { "onlineProtected": false, "singlePlayerFriendly": true },
+  "supported": true,
+  "saveLocations": [
+    "%USERPROFILE%/AppData/LocalLow/Empyrean/House Flipper Game/Profiles/"
+  ],
+  "filePatterns": ["*"],
+  "idLocations": [
+    { "type": "scan", "encodings": ["ascii_dec"] }
+  ],
+  "postSteps": [],
+  "notes": "Binding 'none': no SteamID binding was found on the test PC (verified 2026-12-21 - no saves were present under %USERPROFILE%\\AppData\\LocalLow\\Empyrean\\House Flipper Game\\Profiles\\, so this profile is discovery/copy only and the scan above is a harmless verification scan). The 'accountid' seen in steam_autocloud.vdf under this folder is Steam Cloud metadata, not a save binding - verified account 767851837 on the user's machine - so do not patch or rely on it. Profiles here appear to be shared by folder name rather than bound to an account; transfer by copying the Profiles folder contents, after closing the game/Steam."
+}

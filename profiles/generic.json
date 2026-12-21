@@ -1,0 +1,12 @@
+{
+  "id": "generic",
+  "name": "Generic / other game",
+  "flags": { "onlineProtected": false, "singlePlayerFriendly": true },
+  "saveLocations": [],
+  "filePatterns": ["*"],
+  "idLocations": [
+    { "type": "scan", "encodings": ["u64le", "u64be", "u32le", "u32be", "ascii_dec", "utf16le_dec", "hex_string"] }
+  ],
+  "postSteps": [],
+  "notes": "No known save locations for this profile: browse to the save manually. The whole file is scanned for the source SteamID in every encoding and you must review and confirm the matches before patching (byte sequences can match coincidentally). Only the SteamID itself is replaced: checksums are NOT recomputed and files/folders are NOT renamed, so a game that verifies a checksum over the save may still reject the patched file. Prefer a game-specific profile when one exists."
+}

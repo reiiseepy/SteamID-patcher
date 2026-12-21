@@ -1,0 +1,19 @@
+{
+  "id": "example-game",
+  "name": "Example Game",
+  "steamAppId": 123456,
+  "flags": { "onlineProtected": false, "singlePlayerFriendly": true },
+  "saveLocations": [
+    "%APPDATA%/ExampleGame/{steamid64}/",
+    "%USERPROFILE%/Documents/ExampleGame/Saves/"
+  ],
+  "filePatterns": ["*.sav", "*.dat"],
+  "idLocations": [
+    { "type": "scan", "encodings": ["u64le", "ascii_dec"] }
+  ],
+  "postSteps": [
+    { "type": "checksum", "algo": "md5", "range": [4, -16], "store": "end" },
+    { "type": "renameFolder", "from": "{source_steamid64}", "to": "{target_steamid64}" }
+  ],
+  "notes": "Free text shown to the user."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "devil-may-cry-hd-collection",
+  "name": "Devil May Cry HD Collection",
+  "steamAppId": 631510,
+  "binding": "folder",
+  "flags": { "onlineProtected": false, "singlePlayerFriendly": true },
+  "supported": true,
+  "saveLocations": [
+    "{steam}/userdata/{accountid}/631510/remote/",
+    "%USERPROFILE%/Documents/My Games/Devil May Cry HD Collection/"
+  ],
+  "filePatterns": ["dmc1.sav", "dmc2.sav", "dmc3.sav"],
+  "idLocations": [
+    { "type": "scan", "encodings": ["u64le", "ascii_dec", "u32le"] }
+  ],
+  "postSteps": [],
+  "notes": "Folder-bound with two locations (verified 2026-12-21): Steam Cloud copies at <Steam>/userdata/<accountid>/631510/remote/ (dmc1.sav, dmc2.sav, dmc3.sav - one file per game in the collection) and a local fallback at %USERPROFILE%\\Documents\\My Games\\Devil May Cry HD Collection\\. Binding is by folder; the scan is verification-only. Transfer via FolderTransfer: copy the per-game .sav files into the target account's userdata/<target_accountid>/631510/remote/ and/or the Documents folder, then upload to Steam Cloud manually (Steam > game > Manage > Upload) - do not rely on automatic sync to pick up hand-copied files, and close Steam while copying so a background sync cannot overwrite them."
+}
