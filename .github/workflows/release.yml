@@ -1,0 +1,36 @@
+name: Release
+
+# Manual trigger or version tag (v*) -> build self-contained win-x64 exes,
+# upload as artifact, and attach to a GitHub Release on tags.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish self-contained win-x64 (GUI + CLI + profiles zip)
+        shell: pwsh
+        run: ./scripts/publish.ps1
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SteamIdPatcher-win-x64
+          path: dist/SteamIdPatcher-win-x64.zip
+
+      - name: Attach to GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/SteamIdPatcher-win-x64.zip

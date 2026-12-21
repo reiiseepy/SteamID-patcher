@@ -2,6 +2,10 @@
 
 Rebinds a game save from one Steam account to another, so it loads under the new account. Works for your own single-player saves — always with a backup first, and a preview (dry run) before anything changes.
 
+## Download (portable build)
+
+Grab `SteamIdPatcher-win-x64.zip` from the [latest release](https://github.com/reiiseepy/SteamID-patcher/releases) (or the repo’s workflow artifacts). The exes are **self-contained (win-x64)** — no .NET installation needed on the target PC. **Extract the whole zip first** and keep the `profiles\` folder next to `SteamIdPatcher.Gui.exe` / `SteamIdPatcher.Cli.exe`; don’t run it straight from inside the zip. The exe is unsigned, so Windows SmartScreen may warn on first launch — choose *More info → Run anyway* if you trust the source.
+
 ## Before you start
 
 - **Your own saves only**, for single-player/offline play. Don't use it on games with anti-cheat or online progression — modified saves there can get accounts banned. Profiles for such games are refused by default.

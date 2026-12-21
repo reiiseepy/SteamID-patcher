@@ -25,6 +25,12 @@ coverage/
 .idea/
 *.iml
 
+# Portable publish output and loose executables: a bare apphost .exe copied
+# out of bin/ without its DLLs/runtimeconfig cannot launch (exit 0x8000809A).
+# Ship only via scripts/publish.ps1 (self-contained) as a release artifact.
+dist/
+/*.exe
+
 # Internal markdown notes and references (keep README.md tracked)
 PLAN.md
 REFERENCE-bnd4-constants.md

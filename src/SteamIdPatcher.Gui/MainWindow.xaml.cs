@@ -65,7 +65,8 @@ public partial class MainWindow : Window
     // The window is borderless + transparent (floating black box), so the
     // system frame grips are useless: the 18px transparent margin passes
     // clicks through to the desktop. Placement is therefore handled manually
-    // on the root grid: drag anywhere on the panel that is not an interactive
+    // on the card border (inside the ScrollViewer, which marks the event
+    // handled before it can bubble to outer ancestors): drag anywhere on the panel that is not an interactive
     // control, and resize from the panel's own edges/corners (10px grips,
     // with matching cursors). Native WindowChrome resizing cannot be used
     // here because its 6px grip zone lies entirely in the transparent margin.

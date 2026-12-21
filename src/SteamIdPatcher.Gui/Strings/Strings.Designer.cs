@@ -10,6 +10,9 @@
 // "SteamIdPatcher.Gui.Strings.Strings" (RootNamespace + folder + file name).
 // Keep every key here in sync with Strings.resx; Get() falls back to the key
 // name itself so a missing entry degrades visibly instead of crashing.
+// NOTE: the ".Designer.cs" suffix makes the compiler treat this file as
+// auto-generated and ignore the project Nullable setting (CS8669) — hence:
+#nullable enable
 using System.Globalization;
 using System.Resources;
 
