@@ -21,7 +21,8 @@
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
-    <Grid Background="Transparent">
+    <Grid Background="Transparent" MouseLeftButtonDown="Window_MouseLeftButtonDown"
+          MouseMove="Window_MouseMove" MouseLeftButtonUp="Window_MouseLeftButtonUp">
     <ScrollViewer VerticalScrollBarVisibility="Auto" Background="Transparent">
         <ScrollViewer.Resources>
             <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource DarkScrollBar}" />
@@ -31,7 +32,7 @@
 
                 <!-- Header row: title left, window buttons (— ▢ ✕) right, like the
                      reference panel's title + X. Whole row drags the window. -->
-                <DockPanel LastChildFill="True" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown"
+                <DockPanel LastChildFill="True"
                            AutomationProperties.AutomationId="TitleBar">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
                         <Button Content="—" Style="{StaticResource CaptionButton}"

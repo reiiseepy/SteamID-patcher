@@ -4,6 +4,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using Microsoft.Win32;
 using SteamIdPatcher.Core;
 
@@ -60,24 +61,135 @@ public partial class MainWindow : Window
             Focus();
     }
 
-    // Custom caption bar (WindowChrome): buttons ignore drag; double-click toggles maximize.
-    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    // --- Window placement (move + resize) -------------------------------------
+    // The window is borderless + transparent (floating black box), so the
+    // system frame grips are useless: the 18px transparent margin passes
+    // clicks through to the desktop. Placement is therefore handled manually
+    // on the root grid: drag anywhere on the panel that is not an interactive
+    // control, and resize from the panel's own edges/corners (10px grips,
+    // with matching cursors). Native WindowChrome resizing cannot be used
+    // here because its 6px grip zone lies entirely in the transparent margin.
+    private const double ResizeGrip = 10;
+    private bool _resizing;
+    private bool _rzLeft, _rzRight, _rzTop, _rzBottom;
+    private Point _resizeStart;
+    private double _startLeft, _startTop, _startWidth, _startHeight;
+
+    private (bool Left, bool Right, bool Top, bool Bottom) GetResizeZone(Point p)
     {
-        if (e.Source is Button)
+        if (WindowState == WindowState.Maximized)
+            return (false, false, false, false);
+        double w = MainCardBorder.ActualWidth, h = MainCardBorder.ActualHeight;
+        if (w <= 0 || h <= 0)
+            return (false, false, false, false);
+        bool left = p.X is >= -2 and <= ResizeGrip;
+        bool right = p.X >= w - ResizeGrip && p.X <= w + 2;
+        bool top = p.Y is >= -2 and <= ResizeGrip;
+        bool bottom = p.Y >= h - ResizeGrip && p.Y <= h + 2;
+        return (left, right, top, bottom);
+    }
+
+    private static bool IsInteractiveSource(DependencyObject? source)
+    {
+        DependencyObject? cur = source;
+        while (cur is not null)
+        {
+            if (cur is System.Windows.Controls.Primitives.ButtonBase
+                or System.Windows.Controls.TextBox
+                or System.Windows.Controls.ComboBox
+                or System.Windows.Controls.Primitives.ScrollBar)
+                return true;
+            cur = VisualTreeHelper.GetParent(cur);
+        }
+        return false;
+    }
+
+    private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (IsInteractiveSource(e.OriginalSource as DependencyObject))
             return;
-        if (e.ClickCount == 2)
+
+        Point inCard = e.GetPosition(MainCardBorder);
+        var (left, right, top, bottom) = GetResizeZone(inCard);
+        if (left || right || top || bottom)
+        {
+            _resizing = true;
+            _rzLeft = left; _rzRight = right; _rzTop = top; _rzBottom = bottom;
+            _resizeStart = Mouse.GetPosition(this);
+            _startLeft = Left; _startTop = Top; _startWidth = Width; _startHeight = Height;
+            ((UIElement)sender).CaptureMouse();
+            e.Handled = true;
+            return;
+        }
+
+        if (WindowState == WindowState.Maximized)
+        {
+            if (e.ClickCount == 2)
+                ToggleMaximize();
+            return;
+        }
+
+        // Double-click the header strip toggles maximize.
+        if (e.ClickCount == 2 && inCard.Y is >= 0 and <= 64)
         {
             ToggleMaximize();
             return;
         }
+
         try
         {
             DragMove();
         }
         catch (InvalidOperationException)
         {
-            // DragMove throws while maximized — ignore.
+            // DragMove throws while maximized / without a pressed button — ignore.
         }
+    }
+
+    private void Window_MouseMove(object sender, MouseEventArgs e)
+    {
+        if (_resizing)
+        {
+            Point cur = Mouse.GetPosition(this);
+            double dx = cur.X - _resizeStart.X, dy = cur.Y - _resizeStart.Y;
+            if (_rzRight)
+                Width = Math.Max(MinWidth, _startWidth + dx);
+            if (_rzLeft)
+            {
+                double newWidth = _startWidth - dx;
+                if (newWidth >= MinWidth) { Left = _startLeft + dx; Width = newWidth; }
+            }
+            if (_rzBottom)
+                Height = Math.Max(MinHeight, _startHeight + dy);
+            if (_rzTop)
+            {
+                double newHeight = _startHeight - dy;
+                if (newHeight >= MinHeight) { Top = _startTop + dy; Height = newHeight; }
+            }
+            return;
+        }
+
+        if (WindowState == WindowState.Maximized || IsInteractiveSource(e.OriginalSource as DependencyObject))
+            return;
+
+        var (l, r, t, b) = GetResizeZone(e.GetPosition(MainCardBorder));
+        Cursor = (l, r, t, b) switch
+        {
+            (true, _, true, _) or (_, true, _, true) => System.Windows.Input.Cursors.SizeNWSE,
+            (_, true, true, _) or (true, _, _, true) => System.Windows.Input.Cursors.SizeNESW,
+            (true, _, _, _) or (_, true, _, _) => System.Windows.Input.Cursors.SizeWE,
+            (_, _, true, _) or (_, _, _, true) => System.Windows.Input.Cursors.SizeNS,
+            _ => System.Windows.Input.Cursors.Arrow,
+        };
+    }
+
+    private void Window_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        if (!_resizing)
+            return;
+        _resizing = false;
+        ((UIElement)sender).ReleaseMouseCapture();
+        Cursor = System.Windows.Input.Cursors.Arrow;
     }
 
     private void MinimizeButton_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
