@@ -21,13 +21,15 @@
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
-    <Grid Background="Transparent" MouseLeftButtonDown="Window_MouseLeftButtonDown"
-          MouseMove="Window_MouseMove" MouseLeftButtonUp="Window_MouseLeftButtonUp">
+    <Grid Background="Transparent">
     <ScrollViewer VerticalScrollBarVisibility="Auto" Background="Transparent">
         <ScrollViewer.Resources>
             <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource DarkScrollBar}" />
         </ScrollViewer.Resources>
-        <Border x:Name="MainCardBorder" Style="{StaticResource CardBorder}" Margin="18" AutomationProperties.AutomationId="MainCard">
+        <Border x:Name="MainCardBorder" Style="{StaticResource CardBorder}" Margin="18"
+                MouseLeftButtonDown="Window_MouseLeftButtonDown"
+                MouseMove="Window_MouseMove" MouseLeftButtonUp="Window_MouseLeftButtonUp"
+                AutomationProperties.AutomationId="MainCard">
             <StackPanel>
 
                 <!-- Header row: title left, window buttons (— ▢ ✕) right, like the
